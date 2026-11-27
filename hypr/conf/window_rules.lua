@@ -48,6 +48,17 @@ hl.window_rule({
     float = true,
 })
 
+-- GNOME Sushi quick previewer for Nautilus (press Spacebar on any file,
+-- then use arrow keys in Nautilus to browse images, PDFs, videos & text live)
+hl.window_rule({
+    name             = "nautilus-sushi-preview",
+    match            = { class = "^org\\.gnome\\.NautilusPreviewer$" },
+
+    float            = true,
+    center           = true,
+    no_initial_focus = true,
+})
+
 -- "Smart gaps" / "No gaps when only" (kept commented out, same as your .conf)
 -- Uncomment all lines below if you want to enable it:
 --

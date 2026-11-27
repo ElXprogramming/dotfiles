@@ -27,8 +27,5 @@ require("conf.input")
 -- 5. Keybindings (apps, screenshots, workspaces, mouse drag/resize, media keys)
 require("conf.keybinds")
 
--- 6. Window rules (maximize suppression, XWayland drag fix, hyprland-run)
+-- 6. Window rules (maximize suppression, XWayland drag fix, hyprland-run, Sushi previewer)
 require("conf.window_rules")
-
--- 7. Side-by-side PDF preview pane next to Nautilus (GNOME Papers)
-require("conf.pdf_preview")

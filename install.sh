@@ -45,6 +45,7 @@ PACMAN_CORE_PKGS=(
     swaync
     kitty
     nautilus
+    sushi
     papers
     awww
     grim
@@ -378,7 +379,7 @@ if [[ "$INSTALL_CORE" == "yes" ]]; then
         find "$CONFIG_DIR/rofi" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
         if command -v xdg-mime >/dev/null 2>&1; then
             xdg-mime default org.gnome.Papers.desktop application/pdf 2>/dev/null || true
-            ok "Configured GNOME Papers as default PDF viewer (side-by-side preview beside Nautilus)"
+            ok "Configured GNOME Papers as default PDF viewer (plus Spacebar Sushi preview in Nautilus)"
         fi
     fi
 fi
