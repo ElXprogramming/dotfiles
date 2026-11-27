@@ -80,7 +80,8 @@ hypr/
 │   ├── look_and_feel.lua # Gaps, gradient border, blur, shadows, 5 bezier curves & 17 animations
 │   ├── input.lua         # Keyboard, touchpad, 3-finger horizontal workspace gesture
 │   ├── keybinds.lua      # All 56 keybinds (apps, screenshots, workspaces, media, mouse)
-│   └── window_rules.lua  # Maximize suppression, XWayland drag fix, hyprland-run rules
+│   ├── window_rules.lua  # Maximize suppression, XWayland drag fix, hyprland-run rules
+│   └── pdf_preview.lua   # Side-by-side GNOME Papers PDF preview pane beside Nautilus
 ├── hyprland.conf         # Legacy fallback for Hyprland <0.55
 ├── hyprlock.conf         # Catppuccin lockscreen (JetBrainsMono Nerd Font clock + blurred wallpaper)
 ├── hyprpaper.conf        # Optional static wallpaper config (awww-daemon is active by default)
@@ -132,7 +133,7 @@ Default `mainMod` is **`SUPER`** (configured in [`hypr/conf/vars.lua`](hypr/conf
 ```bash
 sudo pacman -S --needed \
   hyprland hyprlock hyprpaper hyprlauncher hyprshutdown \
-  waybar rofi swaync kitty nautilus awww \
+  waybar rofi swaync kitty nautilus papers awww \
   grim slurp wl-clipboard pamixer brightnessctl playerctl libnotify \
   network-manager-applet blueman polkit-gnome \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \

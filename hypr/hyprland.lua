@@ -29,3 +29,6 @@ require("conf.keybinds")
 
 -- 6. Window rules (maximize suppression, XWayland drag fix, hyprland-run)
 require("conf.window_rules")
+
+-- 7. Side-by-side PDF preview pane next to Nautilus (GNOME Papers)
+require("conf.pdf_preview")
