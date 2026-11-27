@@ -44,6 +44,12 @@ PACMAN_CORE_PKGS=(
     rofi
     swaync
     kitty
+    dolphin
+    kdegraphics-thumbnailers
+    ffmpegthumbs
+    kio-extras
+    archlinux-xdg-menu
+    breeze-icons
     nautilus
     sushi
     papers

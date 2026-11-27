@@ -74,7 +74,7 @@ hypr/
 ├── .luarc.json           # LuaLS autocomplete via /usr/share/hypr/stubs/hl.meta.lua
 ├── hyprland.lua          # Entry point — loads all modules with require("conf.*")
 ├── conf/
-│   ├── vars.lua          # Programs (kitty, nautilus, hyprlauncher) & mainMod (SUPER)
+│   ├── vars.lua          # Programs (kitty, dolphin, nautilus, hyprlauncher) & mainMod (SUPER)
 │   ├── monitors.lua      # Universal auto fallback + dual-monitor layout (HDMI-A-1, eDP-1)
 │   ├── autostart.lua     # Environment variables (hl.env) & startup daemons (hyprland.start)
 │   ├── look_and_feel.lua # Gaps, gradient border, blur, shadows, 5 bezier curves & 17 animations
@@ -102,7 +102,8 @@ Default `mainMod` is **`SUPER`** (configured in [`hypr/conf/vars.lua`](hypr/conf
 | :--- | :--- |
 | `Super` *(tap / release)* | Toggle Rofi application launcher (`type-2`) |
 | `Super + T` | Open terminal (`kitty`) |
-| `Super + E` | Open file manager (`nautilus`) |
+| `Super + E` | Open main file manager (`dolphin` — press `F11` for built-in preview pane) |
+| `Super + Shift + E` | Open alternate file manager (`nautilus`) |
 | `Super + F` | Open Firefox |
 | `Super + C` | Open VS Code |
 | `Super + Q` | Close active window |
@@ -132,7 +133,7 @@ Default `mainMod` is **`SUPER`** (configured in [`hypr/conf/vars.lua`](hypr/conf
 ```bash
 sudo pacman -S --needed \
   hyprland hyprlock hyprpaper hyprlauncher hyprshutdown \
-  waybar rofi swaync kitty nautilus sushi papers awww \
+  waybar rofi swaync kitty dolphin kdegraphics-thumbnailers ffmpegthumbs kio-extras archlinux-xdg-menu breeze-icons nautilus sushi papers awww \
   grim slurp wl-clipboard pamixer brightnessctl playerctl libnotify \
   network-manager-applet blueman polkit-gnome \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
