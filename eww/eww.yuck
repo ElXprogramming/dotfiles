@@ -1,0 +1,36 @@
+(defwindow music_win
+  :monitor 0
+  :geometry (geometry :x "0%"
+                      :y "10px"
+                      :width "20%"
+                      :height "60px"
+                      :anchor "top center")
+  :stacking "overlay"
+  (music_widget))
+
+(defwidget music_widget []
+  (box :class "music-box"
+       :orientation "h"
+       :space-evenly false
+       :halign "center"
+    ;; Album Art (if you want it)
+    ;; (image :path cover :image-width 50 :image-height 50)
+    
+    (box :orientation "v" :class "info" :space-evenly false
+      (label :text title :class "title" :limit-width 30)
+      (label :text artist :class "artist" :limit-width 30)
+    )
+    
+    (box :class "controls" :orientation "h" :space-evenly true
+      (button :onclick "playerctl previous" "⏮")
+      (button :onclick "playerctl play-pause" {status == "Playing" ? "⏸" : "▶"})
+      (button :onclick "playerctl next" "⏭")
+    )
+  )
+)
+
+;; Variables to poll (listen to) your music player
+(defpoll title :interval "1s" "playerctl metadata title || echo 'No Music'")
+(defpoll artist :interval "1s" "playerctl metadata artist || echo ''")
+(defpoll status :interval "1s" "playerctl status || echo 'Paused'")
+;; (defpoll cover :interval "1s" "/path/to/script/get_cover.sh")

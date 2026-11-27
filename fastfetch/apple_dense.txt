@@ -1,0 +1,17 @@
+$1                 ..':;cccc;...
+$1           .'oxkkkkkkkkkkdl:;,
+$1        'ldddxxxkkkkkkkkkkc:;,
+$2      .lxxodxxxxoxkkkkkkkkkkko;o;,.
+$2     ,dxxkxxxxxxxddxkkkkkkkkkk::cc:c.
+$2    ,dxxkkkxxxxxxxddxkkkkkkkkl:cccl.
+$3   ;cdkxoxdxxxkkkkkkkkkkkkkkkc:cccll.
+$3.,;coloooc:;;ll::;';;;;clodxodxkkkkkkkkkxccccc::;,
+$3  'ldxkkkkkkxxdlc;'.',;;;;;cloxkkkkkkkkko:c:c::;,
+$4    ''.,odddloc:::;;;;;;;;;;;;codxoddoc::::::;;
+$4         .,:cc:ldoc;;:c;;;;;;;;;;;,,'',;;;;;;;,
+$4                ......'''::c;,,'',;;;;;;;;,ccc::ddo;'.
+$5                       .;:cc:;;,',;;;;;;;;;;ccccc:kxxxdo;
+$5                       .,;oddccool:cc:cc::loxxkkkkxd;
+$5                         .';coxlcoxdddlocllxxdxdodd.
+$5                           .,:ldxollol'.clcc,.
+$5                              ..',;;'

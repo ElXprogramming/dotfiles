@@ -1,0 +1,19 @@
+# Backups & broken / temporary files
+*.backup
+*.backup.*
+*.save
+*.broken
+*.bak
+*.log
+*.tmp
+
+# Machine-specific / private user state
+gtk-3.0/bookmarks
+fish/fish_variables
+fish/config.fish.backup
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~

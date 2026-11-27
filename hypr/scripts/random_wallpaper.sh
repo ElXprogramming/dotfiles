@@ -29,7 +29,7 @@ NEXT_INDEX=$(( (CURRENT_INDEX + 1) % NUM_WALLPAPERS ))
 NEXT_WALLPAPER="${WALLPAPERS[$NEXT_INDEX]}"
 
 # 7. Set it using swww
-swww img "$NEXT_WALLPAPER" --transition-type wipe --transition-angle 30 --transition-step 90 --transition-fps 60
+awww img "$NEXT_WALLPAPER" --transition-type wipe --transition-angle 30 --transition-step 90 --transition-fps 60
 
 # 8. Save the new index and notify
 echo "$NEXT_INDEX" > "$CACHE_FILE"

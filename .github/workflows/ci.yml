@@ -12,5 +12,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check bash syntax on Hyprland scripts
-        run: bash -n hypr/scripts/*.sh
+      - name: Install Lua 5.4 for config syntax validation
+        run: sudo apt-get update && sudo apt-get install -y lua5.4
+
+      - name: Check bash syntax on installer and scripts
+        run: |
+          bash -n install.sh
+          bash -n hypr/scripts/*.sh
+          find rofi -type f -name "*.sh" -exec bash -n {} +
+
+      - name: Check Lua 5.4 syntax on Hyprland Lua configs
+        run: |
+          for f in hypr/hyprland.lua hypr/conf/*.lua; do
+            luac5.4 -p "$f"
+            echo "OK: $f"
+          done
+
+      - name: Ensure no hardcoded personal home paths exist in configs
+        run: |
+          if grep -rnE '/home/[^/[:space:]]+/' --exclude-dir=.git --exclude-dir=.github --exclude='btop.conf' .; then
+            echo "ERROR: Hardcoded /home/<user>/ path found! Use ~ or \$HOME instead."
+            exit 1
+          fi
+
+      - name: Smoke-test installer in dry-run mode
+        run: |
+          ./install.sh --help
+          ./install.sh --dry-run --symlink --no-packages --wallpapers --yes
+          ./install.sh --dry-run --copy --no-packages --no-wallpapers --yes

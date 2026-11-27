@@ -1,0 +1,35 @@
+* {
+  all: unset;
+  font-family: "JetBrainsMono Nerd Font";
+}
+
+.music-box {
+  background-color: #1e1e2e; /* Catppuccin Base */
+  border-radius: 50px;       /* This makes it fully rounded (Pill/Arc shape) */
+  padding: 10px 20px;
+  border: 2px solid #89b4fa; /* Blue border */
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  color: #cdd6f4;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 14px;
+  color: #f9e2af; /* Yellow */
+  margin-right: 15px;
+}
+
+.artist {
+  font-size: 11px;
+  color: #a6adc8;
+}
+
+.controls button {
+  font-size: 18px;
+  padding: 0 10px;
+  color: #a6e3a1; /* Green */
+}
+
+.controls button:hover {
+  color: #f38ba8; /* Pink on hover */
+}
