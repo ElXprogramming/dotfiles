@@ -30,7 +30,6 @@ local env_vars = {
     { "GSK_RENDERER",         "gl" },
     { "QT_QPA_PLATFORM",      "wayland" },
     { "QT_QPA_PLATFORMTHEME", "qt6ct" },
-    { "XDG_MENU_PREFIX",      "arch-" }, -- Enables Dolphin "Open With" & file associations on Arch
     { "GTK_THEME",            "catppuccin-mocha-lavender-standard+default" },
 
     -- Carried over verbatim from line 73 of your original hyprland.conf.

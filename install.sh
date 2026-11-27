@@ -44,15 +44,7 @@ PACMAN_CORE_PKGS=(
     rofi
     swaync
     kitty
-    dolphin
-    kdegraphics-thumbnailers
-    ffmpegthumbs
-    kio-extras
-    archlinux-xdg-menu
-    breeze-icons
     nautilus
-    sushi
-    papers
     awww
     grim
     slurp
@@ -383,10 +375,6 @@ if [[ "$INSTALL_CORE" == "yes" ]]; then
     if [[ "$DRY_RUN" -eq 0 ]]; then
         chmod +x "$CONFIG_DIR/hypr/scripts/"*.sh 2>/dev/null || true
         find "$CONFIG_DIR/rofi" -type f -name "*.sh" -exec chmod +x {} + 2>/dev/null || true
-        if command -v xdg-mime >/dev/null 2>&1; then
-            xdg-mime default org.gnome.Papers.desktop application/pdf 2>/dev/null || true
-            ok "Configured GNOME Papers as default PDF viewer (plus Spacebar Sushi preview in Nautilus)"
-        fi
     fi
 fi
 

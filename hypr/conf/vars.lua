@@ -16,13 +16,12 @@
 
 local M = {
     -- Core programs
-    terminal       = "kitty",
-    fileManager    = "dolphin",
-    altFileManager = "nautilus",
-    menu           = "hyprlauncher",
+    terminal    = "kitty",
+    fileManager = "nautilus",
+    menu        = "hyprlauncher",
 
     -- Main modifier key ("Windows" / Super key)
-    mainMod        = "SUPER",
+    mainMod     = "SUPER",
 }
 
 return M

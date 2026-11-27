@@ -44,8 +44,7 @@ exec_bind(
     "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
 )
 
-exec_bind(mainMod .. " + E",           vars.fileManager .. " --new-window")
-exec_bind(mainMod .. " + SHIFT + E",   vars.altFileManager .. " --new-window")
+exec_bind(mainMod .. " + E", vars.fileManager .. " --new-window")
 hl.bind(mainMod .. " + V",   hl.dsp.window.float({ action = "toggle" }))
 -- exec_bind(mainMod .. " + R", "wofi --show drun")
 hl.bind(mainMod .. " + P",   hl.dsp.window.pseudo())

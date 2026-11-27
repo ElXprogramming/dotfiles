@@ -27,5 +27,5 @@ require("conf.input")
 -- 5. Keybindings (apps, screenshots, workspaces, mouse drag/resize, media keys)
 require("conf.keybinds")
 
--- 6. Window rules (maximize suppression, XWayland drag fix, hyprland-run, Sushi previewer)
+-- 6. Window rules (maximize suppression, XWayland drag fix, hyprland-run)
 require("conf.window_rules")

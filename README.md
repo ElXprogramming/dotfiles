@@ -74,13 +74,13 @@ hypr/
 ├── .luarc.json           # LuaLS autocomplete via /usr/share/hypr/stubs/hl.meta.lua
 ├── hyprland.lua          # Entry point — loads all modules with require("conf.*")
 ├── conf/
-│   ├── vars.lua          # Programs (kitty, dolphin, nautilus, hyprlauncher) & mainMod (SUPER)
+│   ├── vars.lua          # Programs (kitty, nautilus, hyprlauncher) & mainMod (SUPER)
 │   ├── monitors.lua      # Universal auto fallback + dual-monitor layout (HDMI-A-1, eDP-1)
 │   ├── autostart.lua     # Environment variables (hl.env) & startup daemons (hyprland.start)
 │   ├── look_and_feel.lua # Gaps, gradient border, blur, shadows, 5 bezier curves & 17 animations
 │   ├── input.lua         # Keyboard, touchpad, 3-finger horizontal workspace gesture
 │   ├── keybinds.lua      # All 56 keybinds (apps, screenshots, workspaces, media, mouse)
-│   └── window_rules.lua  # Maximize suppression, XWayland drag fix, hyprland-run, Nautilus Sushi previewer
+│   └── window_rules.lua  # Maximize suppression, XWayland drag fix, hyprland-run rules
 ├── hyprland.conf         # Legacy fallback for Hyprland <0.55
 ├── hyprlock.conf         # Catppuccin lockscreen (JetBrainsMono Nerd Font clock + blurred wallpaper)
 ├── hyprpaper.conf        # Optional static wallpaper config (awww-daemon is active by default)
@@ -102,8 +102,7 @@ Default `mainMod` is **`SUPER`** (configured in [`hypr/conf/vars.lua`](hypr/conf
 | :--- | :--- |
 | `Super` *(tap / release)* | Toggle Rofi application launcher (`type-2`) |
 | `Super + T` | Open terminal (`kitty`) |
-| `Super + E` | Open main file manager (`dolphin` — press `F11` for built-in preview pane) |
-| `Super + Shift + E` | Open alternate file manager (`nautilus`) |
+| `Super + E` | Open file manager (`nautilus`) |
 | `Super + F` | Open Firefox |
 | `Super + C` | Open VS Code |
 | `Super + Q` | Close active window |
@@ -133,7 +132,7 @@ Default `mainMod` is **`SUPER`** (configured in [`hypr/conf/vars.lua`](hypr/conf
 ```bash
 sudo pacman -S --needed \
   hyprland hyprlock hyprpaper hyprlauncher hyprshutdown \
-  waybar rofi swaync kitty dolphin kdegraphics-thumbnailers ffmpegthumbs kio-extras archlinux-xdg-menu breeze-icons nautilus sushi papers awww \
+  waybar rofi swaync kitty nautilus awww \
   grim slurp wl-clipboard pamixer brightnessctl playerctl libnotify \
   network-manager-applet blueman polkit-gnome \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
