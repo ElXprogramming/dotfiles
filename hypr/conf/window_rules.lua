@@ -48,6 +48,47 @@ hl.window_rule({
     float = true,
 })
 
+-- GNOME Sushi 50/50 side-by-side preview pane for Nautilus:
+-- Press Spacebar on any file in Nautilus -> Hyprland splits Nautilus 50/50
+-- (left: Nautilus files, right: live Sushi preview for PDFs, images, videos).
+-- Focus stays in Nautilus so arrow keys flip through files live; press Spacebar
+-- again to close the preview and expand Nautilus back to full width.
+hl.window_rule({
+    name             = "nautilus-sushi-split-preview",
+    match            = { class = "^org\\.gnome\\.NautilusPreviewer$" },
+
+    float            = false,
+    no_initial_focus = true,
+})
+
+hl.on("window.open_early", function(new_win)
+    if not new_win then return end
+    local cls = (new_win.class or new_win.initial_class or ""):lower()
+    if cls ~= "org.gnome.nautiluspreviewer" then return end
+
+    -- If Nautilus is active (or on the active workspace), anchor the split right
+    local active = hl.get_active_window()
+    if active then
+        local active_cls = (active.class or active.initial_class or ""):lower()
+        if active_cls == "org.gnome.nautilus" then
+            hl.dispatch(hl.dsp.layout("preselect r"))
+            return
+        end
+    end
+
+    local ws = (new_win.workspace) or (active and active.workspace) or hl.get_active_workspace()
+    if not ws or not ws.id then return end
+
+    for _, w in ipairs(hl.get_windows({ workspace = ws.id })) do
+        local w_cls = (w.class or w.initial_class or ""):lower()
+        if w_cls == "org.gnome.nautilus" then
+            hl.dispatch(hl.dsp.focus({ window = w }))
+            hl.dispatch(hl.dsp.layout("preselect r"))
+            return
+        end
+    end
+end)
+
 -- "Smart gaps" / "No gaps when only" (kept commented out, same as your .conf)
 -- Uncomment all lines below if you want to enable it:
 --
