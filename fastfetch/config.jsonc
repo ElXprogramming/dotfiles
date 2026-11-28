@@ -1,7 +1,15 @@
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
-        "type": "none"
+        "type": "kitty-direct",
+        "source": "~/.config/fastfetch/zoro_pixel.png",
+        "width": 24,
+        "height": 12,
+        "padding": {
+            "top": 0,
+            "left": 1,
+            "right": 3
+        }
     },
     "display": {
         "separator": " ➜  "
@@ -11,11 +19,21 @@
         {
             "type": "os",
             "key": "OS    ",
-            "keyColor": "blue"
+            "keyColor": "green"
         },
         {
             "type": "kernel",
             "key": "Kernel",
+            "keyColor": "green"
+        },
+        {
+            "type": "wm",
+            "key": "WM    ",
+            "keyColor": "magenta"
+        },
+        {
+            "type": "shell",
+            "key": "Shell ",
             "keyColor": "blue"
         },
         {
@@ -33,6 +51,11 @@
             "key": "Disk  ",
             "keyColor": "yellow"
         },
-	"break"
+        "break",
+        {
+            "type": "colors",
+            "symbol": "circle"
+        },
+        "break"
     ]
 }

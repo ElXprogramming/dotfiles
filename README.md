@@ -56,7 +56,7 @@ What [`install.sh`](install.sh) does for you:
 | [`swaync/`](swaync/) | **SwayNC** (`style.css`) | Catppuccin Mocha dark notification center with rounded cards and `#89b4fa` accents |
 | [`kitty/`](kitty/) | **Kitty** (`kitty.conf`) | Catppuccin Mocha palette, JetBrainsMono Nerd Font, 80% translucent glass effect, hidden decorations |
 | [`eww/`](eww/) | **Eww** (`eww.yuck`, `eww.scss`, pixel sprites) | Animated **DJ Luffy pixel-art pop-out music player** anchored under the top bar (`Super + U` or click top headphones pill) with reactive Playing/Standby animations, pulsing EQ, and interactive seek bar |
-| [`fastfetch/`](fastfetch/) | **Fastfetch** (`config.jsonc`, ASCII art) | Clean minimal system summary shown on terminal launch |
+| [`fastfetch/`](fastfetch/) | **Fastfetch** (`config.jsonc`, Zoro pixel art) | 16-bit pixel-art **Roronoa Zoro** (`kitty-direct` PNG in Kitty + 24-bit ANSI fallback elsewhere) alongside emerald/Catppuccin system readout |
 | [`starship/`](starship/) | **Starship** (`starship.toml`) | Powerline-style prompt with OS icon, directory, git status, Node/Rust versions, and timestamp |
 | [`fish/`](fish/) | **Fish** (`config.fish`) | Interactive Starship integration + `fastfetch` greeting with random Arch/Linux puns |
 | [`btop/`](btop/) | **Btop** (`btop.conf`) | Truecolor rounded-corner system monitor configuration |
