@@ -1,36 +1,123 @@
+;; =============================================================================
+;; DJ LUFFY PIXEL POP-OUT MUSIC PLAYER (Eww + Hyprland + Waybar)
+;; Triggered by clicking the top-center Waybar music pill or pressing Super + U
+;; =============================================================================
+
 (defwindow music_win
   :monitor 0
-  :geometry (geometry :x "0%"
-                      :y "10px"
-                      :width "20%"
-                      :height "60px"
+  :namespace "eww-music-popout"
+  :geometry (geometry :x "0px"
+                      :y "8px"
+                      :width "500px"
+                      :height "196px"
                       :anchor "top center")
   :stacking "overlay"
+  :exclusive false
+  :focusable false
   (music_widget))
 
+;; Reactive pixel sprite frame stream (play-0..7 when Playing, idle-0..3 when Paused/Standby)
+(deflisten dj_frame :initial "idle-0"
+  "python3 ~/.config/eww/scripts/dj_animator.py")
+
+;; Media metadata & playback progress polls
+(defpoll music_status  :interval "1s" "bash ~/.config/eww/scripts/music_meta.sh status")
+(defpoll music_title   :interval "1s" "bash ~/.config/eww/scripts/music_meta.sh title")
+(defpoll music_artist  :interval "1s" "bash ~/.config/eww/scripts/music_meta.sh artist")
+(defpoll music_player  :interval "2s" "bash ~/.config/eww/scripts/music_meta.sh player")
+(defpoll music_percent :interval "1s" "bash ~/.config/eww/scripts/music_meta.sh percent")
+(defpoll music_pos     :interval "1s" "bash ~/.config/eww/scripts/music_meta.sh pos_str")
+(defpoll music_len     :interval "2s" "bash ~/.config/eww/scripts/music_meta.sh len_str")
+
 (defwidget music_widget []
-  (box :class "music-box"
+  (box :class "dj-card ${music_status == 'Playing' ? 'is-playing' : 'is-idle'}"
        :orientation "h"
        :space-evenly false
-       :halign "center"
-    ;; Album Art (if you want it)
-    ;; (image :path cover :image-width 50 :image-height 50)
-    
-    (box :orientation "v" :class "info" :space-evenly false
-      (label :text title :class "title" :limit-width 30)
-      (label :text artist :class "artist" :limit-width 30)
-    )
-    
-    (box :class "controls" :orientation "h" :space-evenly true
-      (button :onclick "playerctl previous" "⏮")
-      (button :onclick "playerctl play-pause" {status == "Playing" ? "⏸" : "▶"})
-      (button :onclick "playerctl next" "⏭")
-    )
-  )
-)
+       :spacing 16
+       :valign "center"
 
-;; Variables to poll (listen to) your music player
-(defpoll title :interval "1s" "playerctl metadata title || echo 'No Music'")
-(defpoll artist :interval "1s" "playerctl metadata artist || echo ''")
-(defpoll status :interval "1s" "playerctl status || echo 'Paused'")
-;; (defpoll cover :interval "1s" "/path/to/script/get_cover.sh")
+    ;; Left Stage: Animated Pixel-Art DJ Luffy
+    (box :class "luffy-stage-wrap ${music_status == 'Playing' ? 'stage-playing' : 'stage-idle'}"
+         :valign "center"
+         :halign "center"
+      (box :class "luffy-sprite ${dj_frame}"
+           :width 172
+           :height 172))
+
+    ;; Right Panel: Track Metadata, Seek Bar & DJ Controls
+    (box :class "dj-right"
+         :orientation "v"
+         :space-evenly false
+         :hexpand true
+         :valign "center"
+         :spacing 8
+
+      ;; Top Row: Live Status Badge + Player Source + Close Button
+      (box :class "dj-header"
+           :orientation "h"
+           :space-evenly false
+           :hexpand true
+        (box :class "status-pill ${music_status == 'Playing' ? 'pill-playing' : (music_status == 'Paused' ? 'pill-paused' : 'pill-idle')}"
+             :orientation "h"
+             :space-evenly false
+             :spacing 6
+          (label :class "status-dot" :text "●")
+          (label :class "status-text"
+                 :text {music_status == "Playing" ? "ON DECK" : (music_status == "Paused" ? "PAUSED" : "STANDBY")}))
+        (label :class "player-source" :text "· ${music_player}")
+        (box :hexpand true)
+        (button :class "close-btn"
+                :tooltip "Close DJ Booth (Super + U)"
+                :onclick "~/.config/hypr/scripts/toggle_music.sh"
+                "✕"))
+
+      ;; Track Title & Artist
+      (box :class "track-info"
+           :orientation "v"
+           :space-evenly false
+           :spacing 2
+        (label :class "track-title"
+               :halign "start"
+               :limit-width 28
+               :text music_title)
+        (label :class "track-artist"
+               :halign "start"
+               :limit-width 32
+               :text music_artist))
+
+      ;; Interactive Progress / Seek Bar + Timestamps
+      (box :class "progress-wrap"
+           :orientation "v"
+           :space-evenly false
+           :spacing 2
+        (scale :class "progress-bar"
+               :min 0
+               :max 100
+               :active {music_status == "Playing" || music_status == "Paused"}
+               :value music_percent
+               :onchange "bash ~/.config/eww/scripts/music_meta.sh seek {}")
+        (box :class "time-row"
+             :orientation "h"
+             :space-evenly false
+          (label :class "time-label" :halign "start" :text music_pos)
+          (box :hexpand true)
+          (label :class "time-label" :halign "end" :text music_len)))
+
+      ;; Tactile DJ Transport Controls
+      (box :class "controls"
+           :orientation "h"
+           :space-evenly false
+           :halign "center"
+           :spacing 14
+        (button :class "ctrl-btn"
+                :tooltip "Previous Track"
+                :onclick "playerctl previous"
+                "")
+        (button :class "ctrl-play ${music_status == 'Playing' ? 'btn-playing' : ''}"
+                :tooltip "Play / Pause"
+                :onclick "playerctl play-pause"
+                {music_status == "Playing" ? "" : ""})
+        (button :class "ctrl-btn"
+                :tooltip "Next Track"
+                :onclick "playerctl next"
+                "")))))

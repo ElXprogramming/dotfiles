@@ -96,30 +96,55 @@ tooltip {
 }
 
 
-/* --- MUSIC PLAYER (Unified Pill Style) --- */
+/* --- MUSIC PLAYER (DJ Luffy Top Pill) --- */
 
-#group-audio {
-    background-color: #1e1e2e; /* The Grey color matching Clock/Battery */
+#group-audio,
+#audio {
+    background-color: #1e1e2e;
     color: #cdd6f4;
-    padding: 0 10px;           /* Comfortable padding */
-    margin: 5px 2px;           /* Spacing from other modules */
-    border-radius: 16px;       /* Round pill shape */
+    padding: 0 11px;
+    margin: 5px 2px;
+    border-radius: 16px;
+    border: 1px solid rgba(249, 226, 175, 0.45);
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 16px;
+    font-size: 15px;
 }
 
-/* The Icon itself */
+#group-audio:hover,
+#audio:hover {
+    border-color: #f9e2af;
+    background-color: #242438;
+}
+
+/* DJ Headphones Pop-Out Trigger Icon */
 #custom-music-icon {
-    color: #f9e2af; /* Yellow */
-    padding-right: 5px;
-    margin-right: 5px; /* Tiny gap between icon and text */
+    color: #f9e2af; /* Straw-Hat Gold */
+    font-size: 16px;
+    padding: 0 4px 0 2px;
+    margin-right: 4px;
 }
 
-/* The Song Text (Artist - Title) */
+#custom-music-icon:hover {
+    color: #f38ba8; /* Luffy Vest Red */
+}
+
+/* The Song Text (Artist — Title) */
 #custom-song-info {
     color: #cba6f7; /* Mauve */
     font-weight: bold;
-    padding: 0 5px;
+    padding: 0 6px;
+}
+
+#custom-song-info.playing {
+    color: #f9e2af; /* Gold when spinning */
+}
+
+#custom-song-info.paused {
+    color: #89b4fa;
+}
+
+#custom-song-info.stopped {
+    color: #a6adc8;
 }
 
 /* The Controls */
@@ -128,10 +153,18 @@ tooltip {
     padding: 0 5px;
 }
 
+#custom-prev:hover, #custom-next:hover {
+    color: #f9e2af;
+}
+
 #custom-play {
     color: #a6e3a1; /* Green */
     font-weight: 900;
     padding: 0 5px;
+}
+
+#custom-play:hover {
+    color: #f38ba8;
 }
 
 /* Fix for the drawer content spacing */

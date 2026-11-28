@@ -117,16 +117,19 @@
 
     // --- THE MODULES ---
     "custom/music-icon": {
-        "format": " ",
-        "tooltip": false
+        "format": "󰋋",
+        "tooltip-format": "Click to pop out DJ Luffy's Player (Super + U)\nRight-click: Play / Pause",
+        "on-click": "~/.config/hypr/scripts/toggle_music.sh",
+        "on-click-right": "playerctl play-pause"
     },
 
     "custom/song-info": {
         "format": "{}",
+        "return-type": "json",
         "interval": 1,
-        // Get Artist - Title. If nothing playing, show "Not Playing"
-        "exec": "playerctl metadata --format '{{artist}} - {{title}}' 2>/dev/null || echo 'Not Playing'",
-        "max-length": 40,
+        "exec": "bash ~/.config/eww/scripts/music_meta.sh waybar_json",
+        "on-click": "~/.config/hypr/scripts/toggle_music.sh",
+        "on-click-right": "playerctl play-pause",
         "tooltip": true
     },
 

@@ -52,6 +52,7 @@ end
 local autostart_cmds = {
     "swaync",
     "waybar",
+    "eww daemon",
     "nm-applet --indicator",
     "blueman-applet",
     -- "hyprpaper",

@@ -89,6 +89,15 @@ hl.on("window.open_early", function(new_win)
     end
 end)
 
+-- DJ Luffy Eww pop-out music player: smooth slide down from the top bar + blur
+hl.layer_rule({
+    name         = "eww-music-popout-anim",
+    match        = { namespace = "^eww-music-popout$" },
+    animation    = "slide top",
+    blur         = true,
+    ignore_alpha = 0.55,
+})
+
 -- "Smart gaps" / "No gaps when only" (kept commented out, same as your .conf)
 -- Uncomment all lines below if you want to enable it:
 --

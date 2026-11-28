@@ -15,10 +15,12 @@ jobs:
       - name: Install Lua 5.4 for config syntax validation
         run: sudo apt-get update && sudo apt-get install -y lua5.4
 
-      - name: Check bash syntax on installer and scripts
+      - name: Check bash & python syntax on installer and scripts
         run: |
           bash -n install.sh
           bash -n hypr/scripts/*.sh
+          bash -n eww/scripts/*.sh
+          python3 -m py_compile eww/scripts/dj_animator.py
           find rofi -type f -name "*.sh" -exec bash -n {} +
 
       - name: Check Lua 5.4 syntax on Hyprland Lua configs
