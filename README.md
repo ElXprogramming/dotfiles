@@ -9,6 +9,42 @@
 [![Theme](https://img.shields.io/badge/Theme-Catppuccin%20Mocha-cba6f7?style=flat-square)](https://catppuccin.com/)
 [![GitHub Stars](https://img.shields.io/github/stars/ElXprogramming/dotfiles?style=social)](https://github.com/ElXprogramming/dotfiles/stargazers)
 
+<p align="center">
+  <img src="assets/screenshots/hero-desktop.png" alt="Arch Linux Hyprland Desktop with DJ Luffy Player, Animated Zoro Terminal & Btop" width="100%" />
+</p>
+
+---
+
+## UI Feature Showcase
+
+### DJ Luffy Pixel-Art Pop-Out Player (Waybar + Eww)
+Click the **Straw-Hat Gold headphones pill (`󰋋`)** in the top bar (or press **`Super + U`**) to slide out an animated 16-bit pixel-art DJ Luffy right underneath Waybar — with live `ON DECK` / `STANDBY` animations, pulsing neon equalizer bars, interactive seek bar, and multi-monitor focus detection.
+
+<p align="center">
+  <img src="assets/screenshots/dj-luffy-player.gif" alt="Animated DJ Luffy Pixel Pop-Out Music Player" width="600" />
+</p>
+
+### Animated 10-Member Straw Hat Terminal Crew (Kitty + Fish + Fastfetch)
+Every time you open Kitty (`Super + T`) or run `fish`, a different animated 16-bit Straw Hat Pirate greets you with native Kitty GPU GIF animation, dynamic member-colored `fastfetch` keys, and a signature quote (plus `crew <name>` to summon any member on demand).
+
+<p align="center">
+  <img src="assets/screenshots/strawhat-terminal.png" alt="Kitty Terminal Side-by-Side Luffy and Zoro Fastfetch" width="100%" />
+</p>
+
+<details>
+<summary>View all 10 animated Straw Hat crew sprites included in <code>fastfetch/strawhats/</code></summary>
+<br />
+<p align="center">
+  <img src="assets/screenshots/strawhats-crew.png" alt="All 10 Straw Hat Pirates Pixel Art Roster" width="90%" />
+</p>
+</details>
+
+### Launcher & Notification Center (Rofi + SwayNC)
+
+| Rofi App Launcher (`Super` tap) | SwayNC Notification Center (`Super + N`) |
+| :---: | :---: |
+| ![Rofi Type-2 Launcher](assets/screenshots/rofi-launcher.png) | ![SwayNC Catppuccin Notification Panel](assets/screenshots/swaync-panel.png) |
+
 ---
 
 ## Quick Install (Arch Linux)
